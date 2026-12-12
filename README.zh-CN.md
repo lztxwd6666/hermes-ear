@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <code>0.2.0&nbsp;Preview</code> &nbsp; <code>Android&nbsp;12+</code> &nbsp; <code>Hermes&nbsp;Agent</code> &nbsp; <code>CPU&nbsp;speech</code> &nbsp; <a href="LICENSE"><code>MIT</code></a>
+  <a href="https://github.com/lztxwd6666/hermes-ear/releases/tag/v0.2.0-preview.1"><code>0.2.0&nbsp;Preview&nbsp;1</code></a> &nbsp; <code>Android&nbsp;12+</code> &nbsp; <code>Hermes&nbsp;Agent</code> &nbsp; <code>CPU&nbsp;speech</code> &nbsp; <a href="LICENSE"><code>MIT</code></a>
 </p>
 
 <p align="center">
@@ -80,7 +80,9 @@ docker compose ps
 
 ### 2. 获取 Android 客户端
 
-登录 GitHub 后，可在 [Actions 的 Checks 工作流](https://github.com/lztxwd6666/hermes-ear/actions/workflows/check.yml)中打开成功的构建，下载并解压 `hermes-ear-debug`。工作流将调试包保留 7 天。
+**[下载 Android 开发预览版 APK](https://github.com/lztxwd6666/hermes-ear/releases/download/v0.2.0-preview.1/Hermes-Ear-v0.2.0-preview.1-debug.apk)** · [版本说明与 SHA-256 校验值](https://github.com/lztxwd6666/hermes-ear/releases/tag/v0.2.0-preview.1)
+
+这是调试签名包，需要配合上面的自托管服务使用。如果系统提示与旧测试包签名冲突，请先确认可以重新配对，再卸载旧版。卸载会清除手机上的配对信息。
 
 也可以自行构建。安装 JDK 17、Android SDK 35 和 Build Tools 34.0.0，设置 `ANDROID_HOME`。在仓库根目录运行以下命令。
 

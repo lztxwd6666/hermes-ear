@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <code>0.2.0&nbsp;Preview</code> &nbsp; <code>Android&nbsp;12+</code> &nbsp; <code>Hermes&nbsp;Agent</code> &nbsp; <code>CPU&nbsp;speech</code> &nbsp; <a href="LICENSE"><code>MIT</code></a>
+  <a href="https://github.com/lztxwd6666/hermes-ear/releases/tag/v0.2.0-preview.1"><code>0.2.0&nbsp;Preview&nbsp;1</code></a> &nbsp; <code>Android&nbsp;12+</code> &nbsp; <code>Hermes&nbsp;Agent</code> &nbsp; <code>CPU&nbsp;speech</code> &nbsp; <a href="LICENSE"><code>MIT</code></a>
 </p>
 
 <p align="center">
@@ -80,7 +80,9 @@ Wait for `voice` to show `healthy`. First-time model downloads and initializatio
 
 ### 2. Get the Android client
 
-While signed in to GitHub, open a successful [Checks workflow run](https://github.com/lztxwd6666/hermes-ear/actions/workflows/check.yml) and extract the `hermes-ear-debug` artifact. Builds are retained for seven days.
+**[Download the Android preview APK](https://github.com/lztxwd6666/hermes-ear/releases/download/v0.2.0-preview.1/Hermes-Ear-v0.2.0-preview.1-debug.apk)** · [Release notes and SHA-256](https://github.com/lztxwd6666/hermes-ear/releases/tag/v0.2.0-preview.1)
+
+This debug-signed build requires the server above. If Android reports a signature conflict with a previous test build, make sure you can pair again before uninstalling it. Uninstalling removes local pairing data.
 
 To build from source, install JDK 17, Android SDK 35 and Build Tools 34.0.0, then set `ANDROID_HOME`. Run these commands from the repository root.
 

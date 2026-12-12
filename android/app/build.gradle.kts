@@ -11,8 +11,8 @@ android {
         applicationId = "org.hermesear.app"
         minSdk = 31
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.2.0-dev"
+        versionCode = 2
+        versionName = "0.2.0-preview.1"
         ndk { abiFilters.addAll(listOf("arm64-v8a", "x86_64")) }
     }
     compileOptions {

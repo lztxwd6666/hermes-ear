@@ -41,8 +41,58 @@ jobs:
       - run: python3 android/prepare.py
       - run: ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
         working-directory: android
+      - name: Verify the signed APK
+        run: |
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify android/app/build/outputs/apk/debug/app-debug.apk
       - uses: actions/upload-artifact@v4
         with:
           name: hermes-ear-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
           retention-days: 7
+
+  preview:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release preview v')
+    needs: [service, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: hermes-ear-debug
+          path: dist
+      - name: Check the tag, app version and release notes
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          set -euo pipefail
+          tag="${MESSAGE#Release preview }"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-preview\.[0-9]+$ ]]
+          grep -Fq "versionName = \"${tag#v}\"" android/app/build.gradle.kts
+          test -s "docs/releases/$tag.md"
+          apk="Hermes-Ear-$tag-debug.apk"
+          mv dist/app-debug.apk "dist/$apk"
+          (cd dist && sha256sum "$apk" > SHA256SUMS)
+          cp "docs/releases/$tag.md" dist/notes.md
+          printf '\n### SHA-256\n\n```text\n%s\n```\n' "$(cat dist/SHA256SUMS)" >> dist/notes.md
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          echo "APK=$apk" >> "$GITHUB_ENV"
+      - name: Publish the checked APK as a GitHub prerelease
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" --target "$GITHUB_SHA" --prerelease --latest=false \
+            --title "Hermes Ear $TAG · 开发预览版 / Developer Preview" \
+            --notes-file notes.md "$APK" SHA256SUMS
+          gh release view "$TAG" --json url,isPrerelease,isDraft,tagName
+          gh release download "$TAG" --dir verify --pattern "$APK" --pattern SHA256SUMS
+          cmp SHA256SUMS verify/SHA256SUMS
+          (cd verify && sha256sum -c SHA256SUMS)
+          cat SHA256SUMS

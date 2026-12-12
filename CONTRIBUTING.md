@@ -36,3 +36,9 @@ The ASR research scripts in `experiments/model-asr` have their own PyTorch and T
 - Keep ambient inference tool-free and test rejection, disconnects and duplicate messages before adding new actions.
 - Include test results and the device checklist for audio routing changes. Use synthetic examples for screenshots.
 - Report potential data exposure privately to a maintainer without attaching secrets or real audio.
+
+## Publishing a developer preview
+
+Maintainers can publish a prerelease from `main`. Increment the Android version code, set a version name such as `0.2.0-preview.1`, add `docs/releases/v0.2.0-preview.1.md` and update the download links in both READMEs. Use the exact single-line commit message `Release preview v0.2.0-preview.1` for that version.
+
+After both checks pass, the preview job publishes the debug APK built in that run and a SHA-256 checksum. It downloads the published files to verify them. Use a new version for each preview. Keep signing keys and local pairing data out of Git.
