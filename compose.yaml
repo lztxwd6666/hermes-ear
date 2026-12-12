@@ -1,0 +1,45 @@
+name: hermes-ear
+services:
+  voice:
+    image: hermes-ear-voice:0.2
+    build: ./voice-server
+    restart: unless-stopped
+    environment:
+      EAR_DEVICE_KEY: ${EAR_DEVICE_KEY:?run deploy/setup.py}
+      EAR_BRIDGE_KEY: ${EAR_BRIDGE_KEY:?run deploy/setup.py}
+      EAR_DOWNLOAD_MODELS: "1"
+      EAR_ENGINE: ${EAR_ENGINE:-}
+      EAR_SPEAKER_THRESHOLD: ${EAR_SPEAKER_THRESHOLD:-0.38}
+      EAR_BIND: 0.0.0.0
+      EAR_TLS: /tls
+      EAR_TIMEZONE: ${EAR_TIMEZONE:-Asia/Shanghai}
+    volumes:
+      - ./runtime/voice:/data
+      - ./runtime/tls:/tls:ro
+      - models:/models
+    ports:
+      - "${EAR_LISTEN:-0.0.0.0}:8090:8090"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import ssl,urllib.request; urllib.request.urlopen('https://localhost:8090/health',context=ssl.create_default_context(cafile='/tls/cert.pem'), timeout=4)"]
+      interval: 30s
+      timeout: 6s
+      start_period: 30m
+  hermes:
+    image: nousresearch/hermes-agent:v1.0.0
+    command: gateway run
+    restart: unless-stopped
+    environment:
+      HERMES_UID: ${EAR_UID:-1000}
+      HERMES_GID: ${EAR_GID:-1000}
+      EAR_BRIDGE_URL: wss://voice:8090/bridge
+      EAR_BRIDGE_KEY: ${EAR_BRIDGE_KEY:?run deploy/setup.py}
+      EAR_CA: /opt/data/ear-cert.pem
+      EAR_ALLOWED_USERS: owner
+      EAR_HOME_CHANNEL: notice
+      EAR_GUARD: "1"
+    volumes:
+      - ./runtime/hermes:/opt/data
+      - ./hermes-plugin/ear:/opt/data/plugins/ear:ro
+    depends_on: [voice]
+volumes:
+  models:

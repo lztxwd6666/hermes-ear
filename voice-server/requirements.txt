@@ -1,0 +1,7 @@
+fastapi==0.168.0
+uvicorn==0.56.0
+websockets==17.4
+av==19.1.0
+numpy==2.5.5
+sherpa-onnx==2.0.4
+qrcode==8.2

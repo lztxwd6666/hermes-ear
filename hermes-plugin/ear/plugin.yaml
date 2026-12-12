@@ -1,0 +1,10 @@
+name: ear
+label: Hermes Ear
+kind: platform
+version: "0.2.0"
+manifest_version: 2
+requires_hermes: ">=1.0.0"
+description: Private Android earphone channel and isolated ambient analysis.
+requires_env:
+  - EAR_BRIDGE_KEY
+  - EAR_BRIDGE_URL
